@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#f2f0ea"/>
+  <g fill="none" stroke="#c9c5b8" stroke-width="3">
+    <path d="M120 460 L280 220 L400 380 L480 280 L620 460 Z"/>
+    <circle cx="540" cy="180" r="42"/>
+  </g>
+  <text x="400" y="520" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#8a8677">Tulsi Fabrication</text>
+</svg>

@@ -1,0 +1,55 @@
+# Tulsi Fabrication — root Apache config (Hostinger / cPanel compatible)
+
+Options -Indexes
+
+# ---- Protect sensitive files and folders ----
+<FilesMatch "^(config\.php|database\.sql|\.env|composer\.(json|lock))$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(config|includes)/ - [F,L]
+</IfModule>
+
+# ---- Security headers ----
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ---- Clean URLs & custom error page ----
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Custom 404
+  ErrorDocument 404 /404.php
+
+  # SEO-friendly detail URLs: /products/<slug>, /services/<slug>, /projects/<slug>
+  RewriteRule ^products/([a-z0-9-]+)/?$ product-detail.php?slug=$1 [L,QSA]
+  RewriteRule ^services/([a-z0-9-]+)/?$ service-detail.php?slug=$1 [L,QSA]
+  RewriteRule ^projects/([a-z0-9-]+)/?$ project-detail.php?slug=$1 [L,QSA]
+
+  # XML sitemap generated from the database
+  RewriteRule ^sitemap\.xml$ sitemap.php [L]
+</IfModule>
+
+# ---- Compression & caching ----
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+</IfModule>
+
+# ---- PHP hardening (ignored silently on hosts that forbid it) ----
+<IfModule mod_php.c>
+  php_flag display_errors Off
+  php_flag expose_php Off
+</IfModule>
