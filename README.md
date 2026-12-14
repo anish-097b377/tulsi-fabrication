@@ -16,8 +16,10 @@ hosting (Hostinger, cPanel, Apache).
 
 1. **Create the database** — in hPanel/cPanel create a MySQL database and user,
    and grant the user all privileges on that database.
-2. **Import the schema** — open phpMyAdmin, select the database, and import
-   `database.sql`. This creates all tables plus demo content.
+2. **Import the schema** — open phpMyAdmin, **select the database in the left
+   sidebar**, then import `database.sql`. This creates all tables plus demo
+   content. (The file does not create the database itself — #1046
+   "No database selected" means the database was not selected first.)
 3. **Upload the files** — upload everything in this folder into `public_html`
    (or a subfolder; paths are auto-detected).
 4. **Configure** — edit `config/config.php` and set `DB_NAME`, `DB_USER`, `DB_PASS`.
@@ -75,6 +77,19 @@ hosting (Hostinger, cPanel, Apache).
 - Output escaped with `htmlspecialchars()` via the `e()` helper.
 - Production error display off; errors logged instead.
 - `/config`, `/includes`, `database.sql` denied to the web in `.htaccess`.
+
+## Local testing with XAMPP
+
+1. Copy this folder to `C:\xampp\htdocs\tulsi-fabrication\`.
+2. Start Apache + MySQL, open [http://localhost/phpmyadmin](http://localhost/phpmyadmin).
+3. Import **`database-xampp.sql`** from the project folder — it creates and
+   selects the `tulsi_fabrication` database itself (import from the phpMyAdmin
+   front page, no need to pre-create anything).
+4. Set `config/config.php`: `DB_USER='root'`, `DB_PASS=''`, `APP_DEBUG=true`.
+5. Site: `http://localhost/tulsi-fabrication/` · First admin:
+   `http://localhost/tulsi-fabrication/admin/`
+6. Email sending does not work on XAMPP (no mail server) — leads still save.
+   Set `APP_DEBUG=false` before uploading to Hostinger.
 
 ## Deployment to Hostinger (step by step)
 

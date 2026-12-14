@@ -2,6 +2,13 @@
 -- Tulsi Fabrication - Website & CMS Database
 -- MySQL 8 / MariaDB 10.4+  |  charset: utf8mb4
 -- Import via phpMyAdmin or: mysql -u USER -p DBNAME < database.sql
+--
+-- IMPORTANT: this file does NOT create the database.
+-- 1. Create the database first (e.g. "tulsi_fabrication") in phpMyAdmin.
+-- 2. Click the database in the left sidebar so it is SELECTED.
+-- 3. Then import this file.  (#1046 "No database selected" means step 2 was missed.)
+-- For XAMPP you can use database-xampp.sql instead - it creates and
+-- selects the database itself, no manual steps needed.
 -- ============================================================
 
 SET NAMES utf8mb4;
